@@ -63,6 +63,9 @@ var defaultCinderMetrics = []Metric{
 	{Name: "volume_status_counter", Labels: []string{"status"}, Fn: nil},
 	{Name: "pool_capacity_free_gb", Labels: []string{"name", "volume_backend_name", "vendor_name"}, Fn: ListCinderPoolCapacityFree},
 	{Name: "pool_capacity_total_gb", Labels: []string{"name", "volume_backend_name", "vendor_name"}, Fn: nil},
+	{Name: "pool_capacity_provisioned_gb", Labels: []string{"name", "volume_backend_name", "vendor_name"}, Fn: nil},
+	{Name: "pool_reserved_percentage", Labels: []string{"name", "volume_backend_name", "vendor_name"}, Fn: nil},
+	{Name: "pool_max_over_subscription_ratio", Labels: []string{"name", "volume_backend_name", "vendor_name"}, Fn: nil},
 	{Name: "limits_volume_max_gb", Labels: []string{"tenant", "tenant_id"}, Fn: ListVolumeLimits, Slow: true},
 	{Name: "limits_volume_used_gb", Labels: []string{"tenant", "tenant_id"}, Fn: nil, Slow: true},
 	{Name: "limits_backup_max_gb", Labels: []string{"tenant", "tenant_id"}, Fn: nil, Slow: true},
@@ -272,6 +275,15 @@ func ListCinderPoolCapacityFree(exporter *BaseOpenStackExporter, ch chan<- prome
 			float64(stat.Capabilities.FreeCapacityGB), stat.Name, stat.Capabilities.VolumeBackendName, stat.Capabilities.VendorName)
 		ch <- prometheus.MustNewConstMetric(exporter.Metrics["pool_capacity_total_gb"].Metric, prometheus.GaugeValue,
 			float64(stat.Capabilities.TotalCapacityGB), stat.Name, stat.Capabilities.VolumeBackendName, stat.Capabilities.VendorName)
+		ch <- prometheus.MustNewConstMetric(exporter.Metrics["pool_capacity_provisioned_gb"].Metric, prometheus.GaugeValue,
+			stat.Capabilities.ProvisionedCapacityGB, stat.Name, stat.Capabilities.VolumeBackendName, stat.Capabilities.VendorName)
+		ch <- prometheus.MustNewConstMetric(exporter.Metrics["pool_reserved_percentage"].Metric, prometheus.GaugeValue,
+			float64(stat.Capabilities.ReservedPercentage), stat.Name, stat.Capabilities.VolumeBackendName, stat.Capabilities.VendorName)
+		// Cinder may report a non-numeric ratio (e.g. "auto"); skip the sample instead of emitting a misleading 0.
+		if ratio, err := strconv.ParseFloat(stat.Capabilities.MaxOverSubscriptionRatio, 64); err == nil {
+			ch <- prometheus.MustNewConstMetric(exporter.Metrics["pool_max_over_subscription_ratio"].Metric, prometheus.GaugeValue,
+				ratio, stat.Name, stat.Capabilities.VolumeBackendName, stat.Capabilities.VendorName)
+		}
 	}
 	return nil
 }
