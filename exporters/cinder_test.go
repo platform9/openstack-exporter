@@ -60,9 +60,18 @@ openstack_cinder_limits_volume_used_gb{tenant="swifttenanttest4",tenant_id="4b1e
 # HELP openstack_cinder_pool_capacity_free_gb pool_capacity_free_gb
 # TYPE openstack_cinder_pool_capacity_free_gb gauge
 openstack_cinder_pool_capacity_free_gb{name="i666testhost@FastPool01",vendor_name="EMC",volume_backend_name="VNX_Pool"} 636.316
+# HELP openstack_cinder_pool_capacity_provisioned_gb pool_capacity_provisioned_gb
+# TYPE openstack_cinder_pool_capacity_provisioned_gb gauge
+openstack_cinder_pool_capacity_provisioned_gb{name="i666testhost@FastPool01",vendor_name="EMC",volume_backend_name="VNX_Pool"} 33422.797
 # HELP openstack_cinder_pool_capacity_total_gb pool_capacity_total_gb
 # TYPE openstack_cinder_pool_capacity_total_gb gauge
 openstack_cinder_pool_capacity_total_gb{name="i666testhost@FastPool01",vendor_name="EMC",volume_backend_name="VNX_Pool"} 1692.429
+# HELP openstack_cinder_pool_max_over_subscription_ratio pool_max_over_subscription_ratio
+# TYPE openstack_cinder_pool_max_over_subscription_ratio gauge
+openstack_cinder_pool_max_over_subscription_ratio{name="i666testhost@FastPool01",vendor_name="EMC",volume_backend_name="VNX_Pool"} 1
+# HELP openstack_cinder_pool_reserved_percentage pool_reserved_percentage
+# TYPE openstack_cinder_pool_reserved_percentage gauge
+openstack_cinder_pool_reserved_percentage{name="i666testhost@FastPool01",vendor_name="EMC",volume_backend_name="VNX_Pool"} 21
 # HELP openstack_cinder_snapshots snapshots
 # TYPE openstack_cinder_snapshots gauge
 openstack_cinder_snapshots 1
