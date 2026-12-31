@@ -14,3 +14,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  # Maintain the base images in Dockerfile and Dockerfile.pf9
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
